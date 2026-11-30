@@ -8,7 +8,9 @@ Projet individuel de M1 MIAGE — Lorenzo Lofredi.
 
 ## 🎬 Vidéo de démonstration
 
-**➡️ [Voir la démonstration](docs/demo-garage-89-08.mp4)** (1 min 41, 1080p, 14 Mo, légendes sans son)
+**➡️ [Voir la démonstration sur YouTube](https://www.youtube.com/watch?v=ddtSgse-9yk)** (1 min 46, voix off et légendes)
+
+La même vidéo est aussi dans le dépôt : [docs/demo-garage-89-08.mp4](docs/demo-garage-89-08.mp4) (1080p, 19 Mo).
 
 ## Aperçu
 
@@ -135,6 +137,7 @@ Ces tests ne nécessitent pas de base de données.
 
 - Photos : [Wikimedia Commons](https://commons.wikimedia.org/) ; auteur et licence de chacune dans
   [`cars.json`](backend/src/seed/cars.json) et sur sa fiche. Les captures ci-dessus les reproduisent.
+- Son de la vidéo (CC0, via Openverse) : « Parallel Universe » d’Andrewkn et deux « whoosh » de qubodup, sur Freesound.
 - Développement réalisé avec l'assistance d'un agent IA (Claude Code).
 - Travaux des séances précédentes : [TP1](docs/tp1/LIVRABLES_TP1.md), [TP2](docs/tp2/COMPTE_RENDU_TP2.md),
   [TP3](docs/tp3/COMPTE_RENDU_TP3.md) (réalisés sur l'application de départ « Guitar Practice Cloud »).
