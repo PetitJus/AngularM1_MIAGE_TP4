@@ -43,7 +43,7 @@ export class LoginPageComponent {
     this.auth.login(values.email, values.password).subscribe({
       next: () => {
         console.debug('[LoginPage] Connexion réussie');
-        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') ?? '/tracks';
+        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') ?? '/';
         void this.router.navigateByUrl(returnUrl);
       },
       error: (error: unknown) => {

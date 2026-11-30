@@ -34,18 +34,18 @@ describe('authInterceptor', () => {
 
   it('ajoute Authorization: Bearer <token> quand un token existe', () => {
     const { client, http } = setup('jeton-de-test');
-    client.get('/api/tracks').subscribe();
+    client.get('/api/cars').subscribe();
 
-    const request = http.expectOne('/api/tracks');
+    const request = http.expectOne('/api/cars');
     expect(request.request.headers.get('Authorization')).toBe('Bearer jeton-de-test');
     request.flush({});
   });
 
   it('n’ajoute pas Authorization sans token', () => {
     const { client, http } = setup(null);
-    client.get('/api/tracks').subscribe();
+    client.get('/api/cars').subscribe();
 
-    const request = http.expectOne('/api/tracks');
+    const request = http.expectOne('/api/cars');
     expect(request.request.headers.has('Authorization')).toBe(false);
     request.flush({});
   });
@@ -63,10 +63,10 @@ describe('authInterceptor', () => {
     const { client, http, auth, router } = setup('jeton-de-test');
     const navigate = vi.spyOn(router, 'navigate').mockResolvedValue(true);
     let status = 0;
-    client.get('/api/tracks').subscribe({ error: (error: { status: number }) => (status = error.status) });
+    client.get('/api/cars').subscribe({ error: (error: { status: number }) => (status = error.status) });
 
     http
-      .expectOne('/api/tracks')
+      .expectOne('/api/cars')
       .flush({ message: 'Jeton invalide ou expiré' }, { status: 401, statusText: 'Unauthorized' });
 
     expect(status).toBe(401);

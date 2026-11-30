@@ -1,0 +1,26 @@
+<h1>Mes propositions</h1>
+<p><a routerLink="/propose">+ Proposer une voiture</a></p>
+
+@if (loading()) {
+  <p role="status">Chargement…</p>
+} @else if (error()) {
+  <p class="error" role="alert">{{ error() }}</p>
+} @else {
+  @for (car of cars(); track car.id) {
+    <article class="card line">
+      @if (car.photoUrl) {
+        <img [src]="car.photoUrl" alt="" />
+      }
+      <div>
+        <b>{{ car.brand }} {{ car.model }} {{ car.version }}</b>
+        <p><span [class]="'badge ' + car.status">{{ statuses[car.status] }}</span></p>
+        @if (car.rejectReason) {
+          <p class="error">Motif : {{ car.rejectReason }}</p>
+        }
+      </div>
+      <button type="button" class="ghost" (click)="open(car)">Voir la fiche</button>
+    </article>
+  } @empty {
+    <p>Vous n’avez encore rien proposé.</p>
+  }
+}

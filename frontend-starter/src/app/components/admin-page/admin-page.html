@@ -1,0 +1,27 @@
+<h1>Propositions à valider</h1>
+
+@if (loading()) {
+  <p role="status">Chargement…</p>
+} @else if (error()) {
+  <p class="error" role="alert">{{ error() }}</p>
+} @else {
+  @for (car of cars(); track car.id) {
+    <article class="card line">
+      @if (car.photoUrl) {
+        <img [src]="car.photoUrl" alt="" />
+      }
+      <div class="info">
+        <b>{{ car.brand }} {{ car.model }} {{ car.version }}</b>
+        <p>{{ categories[car.category] }} · {{ car.yearStart }} · {{ car.power }} ch</p>
+        <button type="button" class="link" (click)="open(car)">Voir la fiche complète</button>
+      </div>
+      <div class="decision">
+        <button type="button" [disabled]="busy() === car.id" (click)="decide(car, 'approved')">Valider</button>
+        <input #reason maxlength="300" placeholder="Motif de refus (facultatif)" [attr.aria-label]="'Motif de refus de ' + car.model" />
+        <button type="button" class="danger" [disabled]="busy() === car.id" (click)="decide(car, 'rejected', reason.value)">Refuser</button>
+      </div>
+    </article>
+  } @empty {
+    <p>Aucune proposition en attente.</p>
+  }
+}

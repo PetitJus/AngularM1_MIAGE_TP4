@@ -1,11 +1,12 @@
 {
-    "name": "gpc-api",
+    "name": "car-catalog-api",
     "version": "3.0.0",
     "type": "module",
     "scripts": {
         "start": "node --env-file=.env src/server.js",
         "start:local": "node src/server.js",
-        "test": "node --test"
+        "test": "node --test",
+        "seed": "node --env-file=.env src/seed/seed.js"
     },
     "dependencies": {
         "bcryptjs": "^3.0.2",

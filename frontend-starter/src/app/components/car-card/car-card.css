@@ -1,0 +1,17 @@
+:host { display: block; }
+.card { position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden; padding: 0; transition: transform 0.2s, border-color 0.2s; }
+.card:hover { transform: translateY(-4px); border-color: var(--accent); }
+.open { display: block; flex: 1; width: 100%; padding: 0; color: inherit; text-align: left; background: none; border: 0; border-radius: 0; }
+img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #000; }
+.badge { position: absolute; top: 0.7rem; left: 0.7rem; }
+.body { display: grid; gap: 0.25rem; padding: 0.9rem 1rem 0.5rem; }
+.brand { color: var(--muted); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.name { font-size: 1.05rem; font-weight: 700; }
+.figures { display: flex; gap: 1rem; margin-top: 0.4rem; color: var(--muted); font-size: 0.85rem; }
+.figures b { color: var(--text); font-size: 1.1rem; }
+.actions { display: flex; gap: 0.5rem; padding: 0.6rem 1rem 1rem; }
+.actions button { flex: 1; font-size: 0.82rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .card:hover { transition: none; transform: none; }
+}

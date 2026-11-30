@@ -1,0 +1,71 @@
+<section class="card">
+  <h1>{{ id ? 'Modifier la voiture' : 'Proposer une voiture' }}</h1>
+  @if (!id && auth.currentUser()?.role !== 'admin') {
+    <p class="muted">Votre proposition apparaîtra au catalogue après validation par un administrateur.</p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <fieldset>
+      <legend>Identité</legend>
+      <label>Marque * <input formControlName="brand" maxlength="40" /></label>
+      <label>Modèle * <input formControlName="model" maxlength="60" /></label>
+      <label>Version <input formControlName="version" maxlength="60" /></label>
+      <label>
+        Catégorie *
+        <select formControlName="category">
+          <option value="" disabled>Choisir…</option>
+          @for (category of categories; track category[0]) {
+            <option [value]="category[0]">{{ category[1] }}</option>
+          }
+        </select>
+      </label>
+      <label>Pays * <input formControlName="country" maxlength="40" /></label>
+      <label>Année de début * <input type="number" formControlName="yearStart" placeholder="1989 à 2008" /></label>
+      <label>Année de fin <input type="number" formControlName="yearEnd" /></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Technique</legend>
+      <label>Puissance (ch) * <input type="number" formControlName="power" /></label>
+      <label>Couple (Nm) <input type="number" formControlName="torque" /></label>
+      <label>Cylindrée (cm³) <input type="number" formControlName="displacement" /></label>
+      <label>Moteur <input formControlName="engine" maxlength="60" /></label>
+      <label>
+        Transmission *
+        <select formControlName="drivetrain">
+          <option value="" disabled>Choisir…</option>
+          @for (drivetrain of drivetrains; track drivetrain[0]) {
+            <option [value]="drivetrain[0]">{{ drivetrain[1] }}</option>
+          }
+        </select>
+      </label>
+      <label>Boîte <input formControlName="gearbox" maxlength="60" /></label>
+      <label>Poids (kg) <input type="number" formControlName="weight" /></label>
+      <label>0 à 100 km/h (s) <input type="number" step="0.1" formControlName="zeroTo100" /></label>
+      <label>Vitesse max (km/h) <input type="number" formControlName="topSpeed" /></label>
+      <label>Prix neuf (€) <input type="number" formControlName="priceNew" /></label>
+      <label>Cote actuelle (€) <input type="number" formControlName="priceNow" /></label>
+    </fieldset>
+
+    <label>Description / anecdote <textarea formControlName="description" rows="4" maxlength="2000"></textarea></label>
+
+    <label>
+      Photo {{ id ? '(remplace l’actuelle)' : '*' }} — JPEG, PNG ou WebP, 10 Mo max
+      <input type="file" [accept]="photoAccept" (change)="pick($event, 'photo')" />
+    </label>
+    @if (preview()) {
+      <img [src]="preview()" alt="Aperçu de la photo" />
+    }
+    <label>
+      Son du moteur (facultatif) — MP3, WAV, OGG ou M4A, 10 Mo max
+      <input type="file" [accept]="soundAccept" (change)="pick($event, 'sound')" />
+    </label>
+
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+    <button type="submit" [disabled]="submitting()">
+      {{ submitting() ? 'Envoi…' : id ? 'Enregistrer' : 'Envoyer' }}
+    </button>
+  </form>
+</section>

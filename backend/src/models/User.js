@@ -17,6 +17,9 @@ const schema = new mongoose.Schema(
     },
     // select:false empêche de renvoyer le hash par défaut dans les requêtes.
     passwordHash: { type: String, required: true, select: false },
+    // Jamais renseigné par l'inscription : seul le script de seed crée un administrateur.
+    role: { type: String, enum: ["user", "admin"], default: "user" },
+    favorites: [{ type: mongoose.Schema.Types.ObjectId, ref: "Car" }],
   },
   { timestamps: true },
 );
@@ -54,6 +57,7 @@ schema.methods.toPublic = function () {
     id: this.id,
     name: this.name,
     email: this.email,
+    role: this.role,
     createdAt: this.createdAt,
   };
 };

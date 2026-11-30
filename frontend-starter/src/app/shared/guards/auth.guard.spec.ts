@@ -23,14 +23,14 @@ describe('authGuard', () => {
   afterEach(() => localStorage.clear());
 
   it('redirige un utilisateur sans token vers /login en conservant l’URL demandée', () => {
-    const { result, router } = runGuard(null, '/tracks');
+    const { result, router } = runGuard(null, '/garage');
 
     expect(result).toBeInstanceOf(UrlTree);
-    expect(router.serializeUrl(result as UrlTree)).toBe('/login?returnUrl=%2Ftracks');
+    expect(router.serializeUrl(result as UrlTree)).toBe('/login?returnUrl=%2Fgarage');
   });
 
   it('laisse passer un utilisateur qui possède un token', () => {
-    const { result } = runGuard('jeton-de-test', '/tracks');
+    const { result } = runGuard('jeton-de-test', '/garage');
 
     expect(result).toBe(true);
   });

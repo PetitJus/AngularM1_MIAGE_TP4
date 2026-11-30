@@ -1,0 +1,95 @@
+<section class="hero">
+  <p class="eyebrow">1989 → 2008</p>
+  <h1>Les voitures qui ont fait deux décennies</h1>
+  <p>Rallye, GT et voitures de tous les jours.</p>
+</section>
+
+<form [formGroup]="form" class="filters" role="search" (ngSubmit)="reload()">
+  <input type="search" formControlName="q" placeholder="Rechercher : impreza, williams, rotatif…" aria-label="Recherche" />
+
+  <div class="row">
+    <label>
+      Catégorie
+      <select formControlName="category">
+        <option value="">Toutes</option>
+        @for (category of categories; track category[0]) {
+          <option [value]="category[0]">{{ category[1] }}</option>
+        }
+      </select>
+    </label>
+    <label>Année de <input type="number" formControlName="yearMin" min="1989" max="2008" placeholder="1989" /></label>
+    <label>à <input type="number" formControlName="yearMax" min="1989" max="2008" placeholder="2008" /></label>
+    <label>
+      Trier par
+      <select formControlName="sort">
+        <option value="brand">Marque</option>
+        <option value="power">Puissance</option>
+        <option value="acceleration">0 à 100 km/h</option>
+        <option value="price">Cote croissante</option>
+        <option value="oldest">Plus anciennes</option>
+        <option value="newest">Plus récentes</option>
+      </select>
+    </label>
+  </div>
+
+  <details>
+    <summary>Filtres avancés</summary>
+    <div class="row">
+      <label>
+        Marque
+        <select formControlName="brand">
+          <option value="">Toutes</option>
+          @for (brand of brands(); track brand) {
+            <option [value]="brand">{{ brand }}</option>
+          }
+        </select>
+      </label>
+      <label>
+        Pays
+        <select formControlName="country">
+          <option value="">Tous</option>
+          @for (country of countries(); track country) {
+            <option [value]="country">{{ country }}</option>
+          }
+        </select>
+      </label>
+      <label>
+        Transmission
+        <select formControlName="drivetrain">
+          <option value="">Toutes</option>
+          @for (drivetrain of drivetrains; track drivetrain[0]) {
+            <option [value]="drivetrain[0]">{{ drivetrain[1] }}</option>
+          }
+        </select>
+      </label>
+      <label>Puissance min (ch) <input type="number" formControlName="powerMin" min="0" step="10" /></label>
+      <label>Puissance max (ch) <input type="number" formControlName="powerMax" min="0" step="10" /></label>
+    </div>
+  </details>
+</form>
+
+<div class="summary">
+  <p aria-live="polite">{{ total() }} voiture{{ total() > 1 ? 's' : '' }}</p>
+  <button type="button" class="link" (click)="reset()">Effacer les filtres</button>
+</div>
+
+<div class="car-grid">
+  @for (car of cars(); track car.id) {
+    <app-car-card [car]="car" (open)="open(car)" />
+  }
+</div>
+
+@if (!loading() && !error() && cars().length === 0) {
+  <p class="empty">Aucune voiture ne correspond à ces critères.</p>
+}
+@if (error()) {
+  <p class="error" role="alert">{{ error() }} <button type="button" (click)="retry()">Réessayer</button></p>
+}
+
+<div #sentinel class="sentinel">
+  @if (loading()) {
+    <p role="status">Chargement…</p>
+  } @else if (page() < pages() && !error()) {
+    <button type="button" class="ghost" (click)="loadMore()">Voir plus de voitures</button>
+  }
+</div>

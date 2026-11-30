@@ -1,0 +1,10 @@
+:host { display: block; padding-top: 1rem; }
+.scroll { overflow-x: auto; }
+table { width: 100%; min-width: 600px; border-collapse: collapse; table-layout: fixed; }
+th, td { padding: 0.7rem; text-align: left; border-bottom: 1px solid var(--line); }
+tbody th { color: var(--muted); font-weight: 500; }
+thead th { vertical-align: top; }
+thead span, thead small { display: block; }
+thead small { color: var(--accent); font-weight: 500; }
+img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; }
+td.best { color: var(--good); font-weight: 700; }

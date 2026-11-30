@@ -1,0 +1,5 @@
+:host { display: block; padding-top: 1rem; }
+.line { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: 0.8rem; }
+.info { flex: 1; min-width: 200px; }
+.decision { display: flex; flex-direction: column; gap: 0.5rem; min-width: 230px; }
+img { width: 180px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; }

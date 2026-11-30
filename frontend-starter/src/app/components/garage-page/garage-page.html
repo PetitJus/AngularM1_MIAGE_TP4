@@ -1,0 +1,9 @@
+<h1>Mon garage</h1>
+
+<div class="car-grid">
+  @for (car of favorites.cars(); track car.id) {
+    <app-car-card [car]="car" (open)="open(car)" />
+  } @empty {
+    <p>Votre garage est vide. <a routerLink="/">Parcourez le catalogue</a> et cliquez sur « ☆ Garage ».</p>
+  }
+</div>

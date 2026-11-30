@@ -9,7 +9,7 @@ import { AuthService } from './auth.service';
 // Valeurs factices : aucun vrai compte ni vrai JWT dans les tests.
 const RESPONSE: AuthResponse = {
   token: 'jeton-de-test',
-  user: { id: 'u1', name: 'Ada', email: 'ada@example.com', createdAt: '2026-10-08T08:00:00.000Z' },
+  user: { id: 'u1', name: 'Ada', email: 'ada@example.com', role: 'user', createdAt: '2026-10-08T08:00:00.000Z' },
 };
 
 describe('AuthService', () => {

@@ -12,13 +12,18 @@ if (!uri) {
   throw error;
 }
 
+if (!process.env.JWT_SECRET) {
+  // Sans secret propre, n'importe qui pourrait fabriquer un jeton avec la valeur de repli.
+  throw new Error("JWT_SECRET manque dans backend/.env");
+}
+
 try {
   // `await` suspend le démarrage jusqu'à la connexion effective à MongoDB.
   // Le `then` rend le succès visible dans les logs.
   await mongoose.connect(uri).then(() => {
     console.log("[startup] Connecté à MongoDB Atlas");
     console.log(
-      "[startup] La base guitar-practice-cloud est prête à recevoir des données",
+      "[startup] La base est prête à recevoir des données",
     );
     console.log(`[startup] Vérification : http://localhost:${port}/api/health`);
   });
@@ -49,7 +54,7 @@ try {
 }
 
 const server = createApp().listen(port, () => {
-  console.log(`Guitar Practice Cloud API: http://localhost:${port}/api/health`);
+  console.log(`Car Catalog API: http://localhost:${port}/api/health`);
 });
 
 // Le callback `error` couvre notamment un port déjà utilisé.

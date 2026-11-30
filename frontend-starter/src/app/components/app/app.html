@@ -1,12 +1,16 @@
 <header>
-  <div>
-    <b>Guitar Practice Cloud</b>
-    <small>Le cloud qui manque à votre ampli</small>
-  </div>
+  <a class="logo" routerLink="/">GARAGE <b>89·08</b></a>
   <nav aria-label="Navigation principale">
     @if (auth.isAuthenticated()) {
-      <a routerLink="/tracks">Backing tracks</a>
-      <a routerLink="/profile">{{ auth.currentUser()?.name ?? 'Profil' }}</a>
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Catalogue</a>
+      <a routerLink="/garage" routerLinkActive="active">Mon garage</a>
+      <a routerLink="/compare" routerLinkActive="active">Comparateur</a>
+      <a routerLink="/propose" routerLinkActive="active">Proposer</a>
+      <a routerLink="/mine" routerLinkActive="active">Mes propositions</a>
+      @if (auth.currentUser()?.role === 'admin') {
+        <a routerLink="/admin" routerLinkActive="active">Administration</a>
+      }
+      <a routerLink="/profile" routerLinkActive="active">{{ auth.currentUser()?.name ?? 'Profil' }}</a>
       <button type="button" class="link" (click)="logout()">Déconnexion</button>
     } @else {
       <a routerLink="/login">Connexion</a>
@@ -18,3 +22,14 @@
 <main>
   <router-outlet />
 </main>
+
+@if (compare.cars().length > 0) {
+  <aside class="tray" aria-label="Sélection du comparateur">
+    @for (car of compare.cars(); track car.id) {
+      <button type="button" class="ghost" [attr.aria-label]="'Retirer ' + car.model + ' ' + car.version" (click)="compare.toggle(car)">
+        {{ car.model }} {{ car.version }} ✕
+      </button>
+    }
+    <a class="button" routerLink="/compare">Comparer ({{ compare.cars().length }}/3)</a>
+  </aside>
+}

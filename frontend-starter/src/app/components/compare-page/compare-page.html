@@ -1,0 +1,38 @@
+<h1>Comparateur</h1>
+
+@if (compare.cars().length < 2) {
+  <p>Choisissez 2 ou 3 voitures avec le bouton « ⇄ Comparer » du <a routerLink="/">catalogue</a>.</p>
+} @else {
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <td></td>
+          @for (car of compare.cars(); track car.id) {
+            <th scope="col">
+              @if (car.photoUrl) {
+                <img [src]="car.photoUrl" alt="" />
+              }
+              <span>{{ car.brand }} {{ car.model }}</span>
+              <small>{{ car.version }}</small>
+              <button type="button" class="link" (click)="compare.toggle(car)">Retirer</button>
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.label) {
+          <tr>
+            <th scope="row">{{ row.label }}</th>
+            @for (cell of row.cells; track $index) {
+              <td [class.best]="cell.best">
+                {{ cell.text }}
+                @if (cell.best) { <span aria-label="meilleure valeur">▲</span> }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

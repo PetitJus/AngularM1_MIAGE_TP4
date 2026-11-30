@@ -1,0 +1,68 @@
+<div class="sheet">
+  <button type="button" class="close" aria-label="Fermer la fiche" (click)="ref.close()">✕</button>
+
+  @if (car.photoUrl) {
+    <figure>
+      <img [src]="car.photoUrl" [alt]="car.brand + ' ' + car.model" />
+      @if (car.photoCredit) {
+        <figcaption>
+          Photo : {{ car.photoCredit }} — {{ car.photoLicense }}
+          @if (car.photoSource) {
+            · <a [href]="car.photoSource" target="_blank" rel="noopener">Wikimedia Commons</a>
+          }
+        </figcaption>
+      }
+    </figure>
+  }
+
+  <div class="content">
+    <p class="eyebrow">
+      <span [class]="'badge ' + car.category">{{ categories[car.category] }}</span>
+      {{ car.country }} · {{ car.yearStart }}{{ car.yearEnd && car.yearEnd !== car.yearStart ? ' – ' + car.yearEnd : '' }}
+    </p>
+    <h2 id="car-title">{{ car.brand }} {{ car.model }} <span>{{ car.version }}</span></h2>
+
+    <dl class="highlights">
+      <div><dt>Puissance</dt><dd>{{ car.power | number }} ch</dd></div>
+      @if (car.torque) { <div><dt>Couple</dt><dd>{{ car.torque | number }} Nm</dd></div> }
+      @if (car.zeroTo100) { <div><dt>0 à 100 km/h</dt><dd>{{ car.zeroTo100 | number: '1.1-1' }} s</dd></div> }
+      @if (car.topSpeed) { <div><dt>Vitesse max</dt><dd>{{ car.topSpeed }} km/h</dd></div> }
+    </dl>
+
+    @if (car.description) {
+      <p class="story">{{ car.description }}</p>
+    }
+
+    <dl class="specs">
+      @if (car.engine) { <div><dt>Moteur</dt><dd>{{ car.engine }}</dd></div> }
+      @if (car.displacement) { <div><dt>Cylindrée</dt><dd>{{ car.displacement | number }} cm³</dd></div> }
+      <div><dt>Transmission</dt><dd>{{ drivetrains[car.drivetrain] }}</dd></div>
+      @if (car.gearbox) { <div><dt>Boîte</dt><dd>{{ car.gearbox }}</dd></div> }
+      @if (car.weight) { <div><dt>Poids</dt><dd>{{ car.weight | number }} kg</dd></div> }
+      @if (car.priceNew) { <div><dt>Prix neuf (indicatif)</dt><dd>{{ car.priceNew | number }} €</dd></div> }
+      @if (car.priceNow) { <div><dt>Cote (indicative)</dt><dd>{{ car.priceNow | number }} €</dd></div> }
+    </dl>
+
+    @if (car.soundUrl) {
+      <h3>Son du moteur</h3>
+      <audio controls preload="none" [src]="car.soundUrl"></audio>
+    }
+
+    <div class="actions">
+      @if (car.status === 'approved') {
+        <button type="button" (click)="favorites.toggle(car)" [attr.aria-pressed]="favorites.has(car.id)">
+          {{ favorites.has(car.id) ? '★ Retirer du garage' : '☆ Ajouter au garage' }}
+        </button>
+        <button type="button" class="ghost" [disabled]="!compare.canAdd(car.id)" (click)="compare.toggle(car)">
+          {{ compare.has(car.id) ? '✓ Retirer du comparateur' : '⇄ Comparer' }}
+        </button>
+      }
+      @if (auth.currentUser()?.role === 'admin') {
+        <button type="button" class="ghost" (click)="edit()">Modifier</button>
+        <button type="button" class="danger" [disabled]="deleting()" (click)="remove()">
+          {{ deleting() ? 'Suppression…' : 'Supprimer' }}
+        </button>
+      }
+    </div>
+  </div>
+</div>

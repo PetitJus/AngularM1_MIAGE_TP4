@@ -1,1 +1,9 @@
-:host { display: block; }
+:host { display: block; padding-bottom: 5rem; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.8rem; padding: 1rem 5vw; border-bottom: 1px solid var(--line); }
+.logo { color: var(--text); font-size: 1.1rem; letter-spacing: 0.2em; text-decoration: none; }
+.logo b { color: var(--accent); }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 1.1rem; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover, nav a.active { color: var(--text); }
+nav a.active { border-bottom: 2px solid var(--accent); }
+.tray { position: fixed; right: 0; bottom: 0; left: 0; z-index: 5; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; padding: 0.8rem; background: #14161bf2; border-top: 1px solid var(--accent); }

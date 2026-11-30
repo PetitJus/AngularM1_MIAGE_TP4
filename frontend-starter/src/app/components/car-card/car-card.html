@@ -1,0 +1,43 @@
+<article class="card">
+  <button type="button" class="open" (click)="open.emit()">
+    @if (car().photoUrl) {
+      <img [src]="car().photoUrl" alt="" loading="lazy" />
+    }
+    <span class="badge" [class]="'badge ' + car().category">{{ categories[car().category] }}</span>
+    <span class="body">
+      <span class="brand">{{ car().brand }} · {{ car().yearStart }}</span>
+      <span class="name">{{ car().model }} {{ car().version }}</span>
+      <span class="figures">
+        <span><b>{{ car().power | number }}</b> ch</span>
+        @if (car().zeroTo100) {
+          <span><b>{{ car().zeroTo100 | number: '1.1-1' }}</b> s</span>
+        }
+        @if (car().topSpeed) {
+          <span><b>{{ car().topSpeed }}</b> km/h</span>
+        }
+      </span>
+    </span>
+  </button>
+
+  <div class="actions">
+    <button
+      type="button"
+      class="ghost"
+      [class.active]="favorites.has(car().id)"
+      [attr.aria-pressed]="favorites.has(car().id)"
+      (click)="favorites.toggle(car())"
+    >
+      {{ favorites.has(car().id) ? '★ Au garage' : '☆ Garage' }}
+    </button>
+    <button
+      type="button"
+      class="ghost"
+      [class.active]="compare.has(car().id)"
+      [attr.aria-pressed]="compare.has(car().id)"
+      [disabled]="!compare.canAdd(car().id)"
+      (click)="compare.toggle(car())"
+    >
+      {{ compare.has(car().id) ? '✓ Comparée' : '⇄ Comparer' }}
+    </button>
+  </div>
+</article>
