@@ -8,7 +8,7 @@ Projet individuel de M1 MIAGE — Lorenzo Lofredi.
 
 ## 🎬 Vidéo de démonstration
 
-**➡️ [Voir la démonstration](LIEN_DE_LA_VIDEO)**
+**➡️ [Voir la démonstration](docs/demo-garage-89-08.mp4)** (1 min 41, 1080p, 14 Mo, légendes sans son)
 
 ## Aperçu
 
@@ -56,7 +56,7 @@ L'inscription, la connexion (JWT) et le profil complètent l'ensemble.
 
 ## Lancer le projet
 
-Prérequis : Node.js 22 ou plus récent et une base MongoDB (voir [ATLAS_SETUP.md](ATLAS_SETUP.md)).
+Prérequis : Node.js 22.22.3+ ou 24.15+ (exigé par Angular 22) et une base MongoDB (voir [ATLAS_SETUP.md](ATLAS_SETUP.md)).
 
 ### 1. Backend
 
